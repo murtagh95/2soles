@@ -172,3 +172,27 @@ export async function liberarDia(clave: string) {
   const { db, doc, deleteDoc } = await cargarFirestore()
   await deleteDoc(doc(db, 'ocupados', clave))
 }
+
+export type ResumenMes = {
+  // Reservas que empiezan en el mes, ordenadas por su primer día
+  reservas: Reserva[]
+  dias: number
+  personas: number
+  total: number
+  senas: number
+}
+
+// Lo reservado en un mes ("YYYY-MM"). Cada reserva cuenta entera en el mes de su primer día,
+// aunque siga en el mes siguiente, para que su precio no se cuente dos veces.
+export function resumenMes(reservas: Reserva[], mes: string): ResumenMes {
+  const delMes = reservas
+    .filter((r) => r.dias.length > 0 && [...r.dias].sort()[0].startsWith(`${mes}-`))
+    .sort((a, b) => [...a.dias].sort()[0].localeCompare([...b.dias].sort()[0]))
+  return {
+    reservas: delMes,
+    dias: delMes.reduce((suma, r) => suma + r.dias.length, 0),
+    personas: delMes.reduce((suma, r) => suma + r.personas, 0),
+    total: delMes.reduce((suma, r) => suma + r.precio, 0),
+    senas: delMes.reduce((suma, r) => suma + r.sena, 0),
+  }
+}

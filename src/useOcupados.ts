@@ -5,10 +5,11 @@ import { cargarFirestore } from './firestore.ts'
 
 const COLECCION = 'ocupados'
 
-// Días reservados de hoy en adelante, en tiempo real. Cada documento de "ocupados" tiene como ID la fecha YYYY-MM-DD.
-// Los días pasados no se leen: así cada visita no paga lecturas de toda la historia de reservas.
+// Días reservados en tiempo real. Cada documento de "ocupados" tiene como ID la fecha YYYY-MM-DD.
+// La web pública lee de hoy en adelante, así cada visita no paga lecturas de toda la historia;
+// el admin pide el historial completo para ver los días pasados.
 // reservaDe: fecha → ID de su reserva (null en días marcados antes de que las reservas guardaran datos)
-export function useOcupados() {
+export function useOcupados({ historial = false } = {}) {
   const [reservaDe, setReservaDe] = useState<Map<string, string | null>>(new Map())
   const [error, setError] = useState<string | null>(null)
 
@@ -19,7 +20,9 @@ export function useOcupados() {
     cargarFirestore().then(({ db, collection, documentId, onSnapshot, query, where }) => {
       if (cancelado) return
       desuscribir = onSnapshot(
-        query(collection(db, COLECCION), where(documentId(), '>=', claveFecha(new Date()))),
+        historial
+          ? collection(db, COLECCION)
+          : query(collection(db, COLECCION), where(documentId(), '>=', claveFecha(new Date()))),
         (snap) => {
           setReservaDe(new Map(snap.docs.map((d) => [d.id, (d.data().reservaId as string | undefined) ?? null])))
           setError(null)
@@ -31,7 +34,7 @@ export function useOcupados() {
       cancelado = true
       desuscribir()
     }
-  }, [])
+  }, [historial])
 
   const ocupados = useMemo(() => new Set(reservaDe.keys()), [reservaDe])
   return { ocupados, reservaDe, error }

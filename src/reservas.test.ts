@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { formDesdeReserva, normalizarTelefono, validarReserva, type FormReserva } from './reservas.ts'
+import { formDesdeReserva, normalizarTelefono, resumenMes, validarReserva, type FormReserva, type Reserva } from './reservas.ts'
 
 const form: FormReserva = {
   nombre: '  Juan Pérez ',
@@ -105,5 +105,39 @@ describe('formDesdeReserva', () => {
     const vuelta = formDesdeReserva({ ...r.datos, id: 'r1' })
     expect(vuelta.sena).toBe('')
     expect(validarReserva(vuelta, r.datos.dias)).toEqual(r)
+  })
+})
+
+describe('resumenMes', () => {
+  const r = (id: string, dias: string[], precio: number, sena = 0, personas = 20): Reserva => ({
+    id,
+    nombre: id,
+    personas,
+    sena,
+    origen: 'google',
+    telefono: '2611234567',
+    precio,
+    dias,
+  })
+  const reservas = [
+    r('b', ['2026-12-20'], 100000, 20000, 25),
+    r('a', ['2026-12-31', '2026-12-30'], 240000, 50000),
+    r('c', ['2027-01-01'], 120000),
+    r('fin', ['2027-01-01', '2026-11-30'], 200000),
+  ]
+
+  test('suma las reservas que empiezan en el mes, ordenadas por su primer día', () => {
+    const resumen = resumenMes(reservas, '2026-12')
+    expect(resumen.reservas.map((x) => x.id)).toEqual(['b', 'a'])
+    expect(resumen).toMatchObject({ dias: 3, personas: 45, total: 340000, senas: 70000 })
+  })
+
+  test('una reserva que cruza de mes cuenta entera en el mes de su primer día', () => {
+    expect(resumenMes(reservas, '2026-11').total).toBe(200000)
+    expect(resumenMes(reservas, '2027-01').reservas.map((x) => x.id)).toEqual(['c'])
+  })
+
+  test('un mes sin reservas da todo en cero', () => {
+    expect(resumenMes(reservas, '2026-10')).toEqual({ reservas: [], dias: 0, personas: 0, total: 0, senas: 0 })
   })
 })
