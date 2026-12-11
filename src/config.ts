@@ -105,8 +105,20 @@ export const PREGUNTAS_FRECUENTES: { pregunta: string; respuesta: string }[] = [
 // Ejemplo de opinión: { autor: 'María G.', estrellas: 5, texto: 'Hermoso lugar, volvemos seguro.' },
 export const OPINIONES = {
   promedio: 5,
-  cantidad: 9 as number | null,
+  cantidad: 14 as number | null,
   lista: [
+    {
+      autor: 'Teresa F.',
+      estrellas: 5,
+      texto: 'Hermoso lugar para pasar el día, la pileta es grande y está bien cuidada',
+    },
+    { autor: 'Carolina C.', estrellas: 5, texto: 'Hermoso lugar tranquilo el canto de los pájaros mucha privacidad' },
+    {
+      autor: 'Yamila V.',
+      estrellas: 5,
+      texto:
+        'Fuimos ayer y la pasamos muy bien!!\nEl lugar es súper cómodo, no hace falta nada . Nos olvidamos las cartas de truco y ahí me sorprendieron que tenían cartas nuevas , unos genios!\nLa pileta limpia y el baño también! Además súper fresco el lugar 💓…',
+    },
     {
       autor: 'Lautaro D.',
       estrellas: 5,

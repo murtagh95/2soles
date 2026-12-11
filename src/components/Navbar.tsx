@@ -6,9 +6,9 @@ import Icono from './Icono.tsx'
 const LINKS = [
   { href: '#instalaciones', texto: 'Instalaciones' },
   { href: '#reservar', texto: 'Reservar' },
-  { href: '#opiniones', texto: 'Opiniones' },
   { href: '#galeria', texto: 'Galería' },
   ...(PANORAMAS.length > 0 ? [{ href: '#tour360', texto: 'Tour 360°' }] : []),
+  { href: '#opiniones', texto: 'Opiniones' },
   ...(PREGUNTAS_FRECUENTES.length > 0 ? [{ href: '#preguntas', texto: 'Preguntas' }] : []),
   { href: '#ubicacion', texto: 'Ubicación' },
 ]
