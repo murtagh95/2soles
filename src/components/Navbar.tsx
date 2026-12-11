@@ -26,10 +26,11 @@ export default function Navbar() {
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
-        <a href="#" className="font-bold text-xl text-green-700">
+        <a href="#" className="flex shrink-0 items-center gap-2 whitespace-nowrap font-bold text-xl text-green-700">
+          <img src="/logo.svg" alt="" width="51" height="35" className="h-9 w-auto" />
           Dos Soles
         </a>
-        <div className="hidden md:flex space-x-6 text-sm font-medium">
+        <div className="hidden lg:flex space-x-6 text-sm font-medium whitespace-nowrap">
           {LINKS.map((l) => (
             <a key={l.href} href={l.href} className="hover:text-green-700 transition">
               {l.texto}
@@ -48,7 +49,7 @@ export default function Navbar() {
             aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={abierto}
             aria-controls="menu-celular"
-            className="md:hidden h-11 w-11 flex flex-col items-center justify-center gap-1.5 rounded-full hover:bg-gray-100"
+            className="lg:hidden h-11 w-11 flex flex-col items-center justify-center gap-1.5 rounded-full hover:bg-gray-100"
           >
             <span className={`block h-0.5 w-6 bg-gray-800 transition ${abierto ? 'translate-y-2 rotate-45' : ''}`} />
             <span className={`block h-0.5 w-6 bg-gray-800 transition ${abierto ? 'opacity-0' : ''}`} />
@@ -57,7 +58,7 @@ export default function Navbar() {
         </div>
       </div>
       {abierto && (
-        <div id="menu-celular" className="md:hidden border-t border-gray-100 bg-white shadow-lg">
+        <div id="menu-celular" className="lg:hidden border-t border-gray-100 bg-white shadow-lg">
           {LINKS.map((l) => (
             <a
               key={l.href}
