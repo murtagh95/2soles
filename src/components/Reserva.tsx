@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import Calendario from './Calendario.tsx'
 import Icono from './Icono.tsx'
-import { HORARIO } from '../config.ts'
-import { claveFecha, fechaDesdeClave, formatearDia, proximoLibre } from '../fechas.ts'
+import { CAPACIDAD, CAPACIDAD_MAXIMA, HORARIO, SENA } from '../config.ts'
+import { claveFecha, formatearDia, proximoLibre } from '../fechas.ts'
 import { calcularPrecio, formatearPrecio, resumenReserva, usePrecios } from '../precios.ts'
 import { useFeriados } from '../useFeriados.ts'
 import { useMontado } from '../useMontado.ts'
@@ -23,6 +23,12 @@ export default function Reserva() {
   const [nombre, setNombre] = useState('')
   const [invitados, setInvitados] = useState('')
   const [hoy] = useState(() => new Date())
+  const [mes, setMes] = useState(hoy)
+  // El resumen muestra solo lo que aplica al mes que la persona está mirando en el calendario
+  const finMes = claveFecha(new Date(mes.getFullYear(), mes.getMonth() + 1, 0))
+  const cambio = precios.cambio
+  const preciosMes = cambio && cambio.desde <= finMes ? cambio : precios
+  const pideSena = dias.length > 0 ? dias.some((d) => d.clave >= SENA.desde) : finMes >= SENA.desde
   const montado = useMontado()
   const [aviso, setAviso] = useState<Aviso | null>(null)
   const [intentoEnviar, setIntentoEnviar] = useState(false)
@@ -61,6 +67,7 @@ export default function Reserva() {
           {montado ? (
             <Calendario
               mesInicial={hoy}
+              onCambiarMes={setMes}
               ocupados={ocupados}
               feriados={feriados}
               seleccionados={seleccionados}
@@ -108,20 +115,8 @@ export default function Reserva() {
                 <p className="font-bold text-gray-800">Elegí uno o más días en el calendario.</p>
                 {preciosCargados && (
                   <p className="mt-2 text-sm text-gray-700">
-                    Entre semana <strong>{formatearPrecio(precios.semana)}</strong> · Fines de semana y feriados{' '}
-                    <strong>{formatearPrecio(precios.finDeSemanaYFeriado)}</strong>
-                  </p>
-                )}
-                {preciosCargados && precios.cambio && (
-                  <p className="mt-1 text-xs text-gray-600">
-                    Desde el{' '}
-                    {fechaDesdeClave(precios.cambio.desde).toLocaleDateString('es-AR', {
-                      day: 'numeric',
-                      month: 'long',
-                      year: 'numeric',
-                    })}
-                    : entre semana {formatearPrecio(precios.cambio.semana)} · fines de semana y feriados{' '}
-                    {formatearPrecio(precios.cambio.finDeSemanaYFeriado)}
+                    Entre semana <strong>{formatearPrecio(preciosMes.semana)}</strong> · Fines de semana y feriados{' '}
+                    <strong>{formatearPrecio(preciosMes.finDeSemanaYFeriado)}</strong>
                   </p>
                 )}
               </div>
@@ -153,6 +148,9 @@ export default function Reserva() {
                 </div>
               </>
             )}
+            <p className="mt-2 text-xs text-gray-600 text-center">
+              Precio para {CAPACIDAD} personas. ¿Son más? Consultanos.
+            </p>
             {errorFecha && <p className="text-sm text-red-600 mt-2 text-center">{errorFecha}</p>}
           </div>
 
@@ -184,6 +182,11 @@ export default function Reserva() {
                 placeholder="Ej. 10"
                 className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none transition"
               />
+              {Number(invitados) > CAPACIDAD_MAXIMA && (
+                <p className="text-sm text-orange-700 mt-1">
+                  Para más de {CAPACIDAD_MAXIMA} personas el valor es otro: te lo confirmamos por WhatsApp según la cantidad.
+                </p>
+              )}
             </div>
 
             <button
@@ -193,7 +196,8 @@ export default function Reserva() {
               <Icono nombre="whatsapp" className="text-xl mr-2" /> Solicitar por WhatsApp
             </button>
             <p className="text-center text-sm text-gray-600">
-              Te respondemos por WhatsApp para confirmar. No hace falta seña.
+              Te respondemos por WhatsApp para confirmar.{' '}
+              {pideSena ? `Para reservar se pide una seña de ${formatearPrecio(SENA.monto)}.` : 'No hace falta seña.'}
             </p>
           </div>
         </div>
