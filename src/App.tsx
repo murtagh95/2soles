@@ -35,9 +35,9 @@ export default function App() {
       <Instalaciones />
       <QueIncluye />
       <Reserva />
-      <Opiniones />
       <Galeria />
       <Tour360 />
+      <Opiniones />
       <PreguntasFrecuentes />
       <Ubicacion />
       <Footer />

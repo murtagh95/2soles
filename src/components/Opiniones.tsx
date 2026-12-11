@@ -33,7 +33,7 @@ export default function Opiniones() {
               className="bg-white rounded-xl shadow p-5 flex flex-col shrink-0 basis-[85%] snap-center md:basis-auto"
             >
               <Estrellas cantidad={o.estrellas} />
-              <blockquote className="mt-2 text-gray-700 text-sm flex-1">“{o.texto}”</blockquote>
+              <blockquote className="mt-2 text-gray-700 text-sm flex-1 whitespace-pre-line">“{o.texto}”</blockquote>
               <figcaption className="mt-3 text-sm font-bold text-gray-800">{o.autor}</figcaption>
             </figure>
           ))}

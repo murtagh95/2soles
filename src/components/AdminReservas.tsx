@@ -12,13 +12,16 @@ import {
   liberarDia,
   MAX_NOTAS,
   ORIGENES,
+  resumenMes,
   validarReserva,
   type FormReserva,
   type Origen,
   type Reserva,
+  type ResumenMes,
 } from '../reservas.ts'
 import { useFeriados } from '../useFeriados.ts'
 import { useOcupados } from '../useOcupados.ts'
+import { useReservas } from '../useReservas.ts'
 
 const claseInput = 'w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none'
 const claseBotonVerde = 'bg-green-500 hover:bg-green-600 disabled:opacity-60 text-white font-bold px-4 py-2 rounded-lg'
@@ -44,9 +47,12 @@ function MensajeError({ children }: { children: ReactNode }) {
 }
 
 export default function AdminReservas() {
-  const { reservaDe, ocupados, error } = useOcupados()
+  const { reservaDe, ocupados, error } = useOcupados({ historial: true })
+  const { reservas } = useReservas()
   const feriados = useFeriados()
   const [hoy] = useState(() => new Date())
+  // Mes que se está mirando en el calendario, "YYYY-MM"
+  const [mes, setMes] = useState(() => claveFecha(hoy).slice(0, 7))
   const [vista, setVista] = useState<Vista>({ tipo: 'nada' })
   const [dias, setDias] = useState<Set<string>>(new Set())
   const [errorVista, setErrorVista] = useState<string | null>(null)
@@ -133,6 +139,8 @@ export default function AdminReservas() {
         seleccionados={dias}
         onSelect={tocar}
         permitirOcupados
+        permitirPasados
+        onCambiarMes={(m) => setMes(claveFecha(m).slice(0, 7))}
       />
       <div className="mt-4 text-sm space-y-3">
         {(error || errorVista) && <MensajeError>{errorVista ?? error}</MensajeError>}
@@ -164,7 +172,70 @@ export default function AdminReservas() {
           />
         )}
       </div>
+      <ResumenDelMes
+        mes={mes}
+        resumen={resumenMes(reservas, mes)}
+        diasSinDatos={[...reservaDe].filter(([clave, id]) => id === null && clave.startsWith(`${mes}-`)).length}
+        onAbrir={(r) => {
+          setDias(new Set())
+          abrirReserva(r.id)
+        }}
+      />
     </>
+  )
+}
+
+type PropsResumen = {
+  mes: string
+  resumen: ResumenMes
+  diasSinDatos: number
+  onAbrir: (reserva: Reserva) => void
+}
+
+function ResumenDelMes({ mes, resumen, diasSinDatos, onAbrir }: PropsResumen) {
+  const nombreMes = fechaDesdeClave(`${mes}-01`).toLocaleDateString('es-AR', { month: 'long', year: 'numeric' })
+  return (
+    <section className="mt-6 p-4 bg-white border rounded-lg text-sm space-y-4">
+      <h3 className="font-bold text-base first-letter:uppercase">Resumen de {nombreMes}</h3>
+      {resumen.reservas.length === 0 ? (
+        <p className="text-gray-500">No hay reservas con datos que empiecen este mes.</p>
+      ) : (
+        <>
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <Dato etiqueta="Reservas">{resumen.reservas.length}</Dato>
+            <Dato etiqueta="Días">{resumen.dias}</Dato>
+            <Dato etiqueta="Personas">{resumen.personas}</Dato>
+            <Dato etiqueta="Ganancia">
+              <span className="text-green-700 text-base font-bold">{formatearPrecio(resumen.total)}</span>
+            </Dato>
+            <Dato etiqueta="Señas">{formatearPrecio(resumen.senas)}</Dato>
+            <Dato etiqueta="Saldo (se cobra el día)">{formatearPrecio(resumen.total - resumen.senas)}</Dato>
+          </dl>
+          <ul className="divide-y">
+            {resumen.reservas.map((r) => (
+              <li key={r.id}>
+                <button onClick={() => onAbrir(r)} className="w-full flex items-center gap-3 py-2 text-left hover:bg-gray-50">
+                  <span className="flex-1">
+                    <span className="font-medium">{r.nombre}</span>
+                    <span className="block text-xs text-gray-500 first-letter:uppercase">
+                      {[...r.dias].sort().map((d) => formatearDia(fechaDesdeClave(d))).join(' · ')}
+                    </span>
+                  </span>
+                  <span className="font-bold">{formatearPrecio(r.precio)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {diasSinDatos > 0 && (
+        <p className="text-xs text-gray-500">
+          {diasSinDatos === 1 ? 'Hay 1 día reservado' : `Hay ${diasSinDatos} días reservados`} sin datos cargados: no suman a la
+          ganancia. Tocalos en el calendario para cargarle los datos.
+        </p>
+      )}
+      <p className="text-xs text-gray-500">Cada reserva cuenta en el mes de su primer día.</p>
+    </section>
   )
 }
 

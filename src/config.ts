@@ -11,7 +11,9 @@ export const REDES = {
 export const HORARIO = '10 a 20 hs'
 
 // Lo que se entrega con el alquiler (sección "Qué incluye")
-export const CAPACIDAD = '25 a 30'
+// El precio es para este grupo; para más personas se evalúa y se cotiza aparte
+export const CAPACIDAD_MAXIMA = 30
+export const CAPACIDAD = `25 a ${CAPACIDAD_MAXIMA}`
 export const INCLUYE = [
   'Quincho techado',
   'Pileta',
@@ -21,6 +23,9 @@ export const INCLUYE = [
   'Baños',
   'Heladera con freezer',
   'Wifi',
+  'Mesa de ping pong',
+  'Cartas y jenga',
+  'Pelota de fútbol y de vóley',
 ]
 
 // Precios que se usan hasta que se carguen desde el panel de admin (/admin → Precios)
@@ -82,21 +87,28 @@ export const GALERIA = [
   { src: '/images/galeria/7.webp', alt: 'Parque y baños vistos desde el alambrado' },
 ]
 
+// Seña para confirmar las reservas de fechas desde "desde" (YYYY-MM-DD), inclusive
+export const SENA = { desde: '2027-01-01', monto: 50000 }
+
 // Preguntas frecuentes. Mientras la lista esté vacía, la sección no se muestra.
 // Ejemplo: { pregunta: '¿Cuántas personas entran?', respuesta: 'Hasta 30 personas.' },
 export const PREGUNTAS_FRECUENTES: { pregunta: string; respuesta: string }[] = [
   {
     pregunta: '¿Para cuántas personas es el lugar?',
-    respuesta: `Tiene capacidad para ${CAPACIDAD} personas, con mesa y sillas para todos, quincho techado, parrilla y pileta.`,
+    respuesta: `Tiene capacidad para ${CAPACIDAD} personas, con mesa y sillas para todos, quincho techado, parrilla y pileta. El precio es para ese grupo; si son más, también se puede: escribinos y te pasamos el valor según la cantidad.`,
   },
   {
     pregunta: '¿Hay que dejar seña para reservar?',
-    respuesta: 'No, no se necesita seña. Elegí la fecha en el calendario y escribinos por WhatsApp para confirmarla.',
+    respuesta: `Para fechas hasta el 31 de diciembre de 2026, no. Para fechas desde el 1 de enero de 2027 se pide una seña de $50.000 para confirmar la reserva. Elegí la fecha en el calendario y escribinos por WhatsApp para confirmarla.`,
   },
   {
     pregunta: '¿Qué pasa si llueve o hace mal tiempo?',
     respuesta:
-      'La reserva no se cancela ni se reprograma por mal clima. El quincho es techado y tiene lugar para todos, así que el día se disfruta igual: el asado, la mesa y la charla siguen bajo techo.',
+      'La reserva no se cancela ni se reprograma por mal clima. El quincho es techado y tiene lugar para todos, así que el día se disfruta igual: el asado, la mesa y la charla siguen bajo techo. Además, el lugar cuenta con cartas, jenga y mesa de ping pong para entretenerse.',
+  },
+  {
+    pregunta: '¿Se aceptan perros?',
+    respuesta: 'Sí, podés venir con tu perro.',
   },
 ]
 
@@ -105,8 +117,20 @@ export const PREGUNTAS_FRECUENTES: { pregunta: string; respuesta: string }[] = [
 // Ejemplo de opinión: { autor: 'María G.', estrellas: 5, texto: 'Hermoso lugar, volvemos seguro.' },
 export const OPINIONES = {
   promedio: 5,
-  cantidad: 9 as number | null,
+  cantidad: 14 as number | null,
   lista: [
+    {
+      autor: 'Teresa F.',
+      estrellas: 5,
+      texto: 'Hermoso lugar para pasar el día, la pileta es grande y está bien cuidada',
+    },
+    { autor: 'Carolina C.', estrellas: 5, texto: 'Hermoso lugar tranquilo el canto de los pájaros mucha privacidad' },
+    {
+      autor: 'Yamila V.',
+      estrellas: 5,
+      texto:
+        'Fuimos ayer y la pasamos muy bien!!\nEl lugar es súper cómodo, no hace falta nada . Nos olvidamos las cartas de truco y ahí me sorprendieron que tenían cartas nuevas , unos genios!\nLa pileta limpia y el baño también! Además súper fresco el lugar 💓…',
+    },
     {
       autor: 'Lautaro D.',
       estrellas: 5,
