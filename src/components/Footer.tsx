@@ -15,7 +15,10 @@ export default function Footer() {
     <footer className="bg-gray-900 text-gray-300 pt-10 pb-24 md:pb-10 px-4 text-sm">
       <div className="max-w-5xl mx-auto grid gap-8 md:grid-cols-3 text-center md:text-left">
         <div>
-          <p className="text-lg font-bold text-white">Dos Soles</p>
+          <p className="flex items-center justify-center md:justify-start gap-2 text-lg font-bold text-white">
+            <img src="/logo.svg" alt="" width="51" height="35" className="h-9 w-auto" loading="lazy" />
+            Dos Soles
+          </p>
           <p className="mt-2">Quincho con pileta para alquilar por día.</p>
           <p className="mt-1">Horario de alquiler: {HORARIO}</p>
         </div>

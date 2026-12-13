@@ -25,6 +25,10 @@ type Props = {
   // Días resaltados con un borde (en el admin: los que tienen precio especial)
   destacados?: Set<string>
   leyendaDestacados?: string
+  // En el admin se pueden tocar los días pasados, para ver o cargar reservas que ya ocurrieron
+  permitirPasados?: boolean
+  // Avisa el primer día del mes que se pasa a mirar
+  onCambiarMes?: (mes: Date) => void
 }
 
 export default function Calendario({
@@ -38,6 +42,8 @@ export default function Calendario({
   feriados = new Map(),
   destacados = new Set(),
   leyendaDestacados,
+  permitirPasados = false,
+  onCambiarMes,
 }: Props) {
   const [currentDate, setCurrentDate] = useState(
     () => new Date(mesInicial.getFullYear(), mesInicial.getMonth(), 1),
@@ -48,7 +54,11 @@ export default function Calendario({
   const firstDay = new Date(year, month, 1).getDay()
   const daysInMonth = new Date(year, month + 1, 0).getDate()
 
-  const cambiarMes = (delta: number) => setCurrentDate(new Date(year, month + delta, 1))
+  function cambiarMes(delta: number) {
+    const nuevo = new Date(year, month + delta, 1)
+    setCurrentDate(nuevo)
+    onCambiarMes?.(nuevo)
+  }
 
   // Cantidades del mes que se está viendo, para la leyenda
   const prefijoMes = claveFecha(currentDate).slice(0, 8)
@@ -64,7 +74,7 @@ export default function Calendario({
         ? 'bg-red-500 text-white hover:bg-red-600'
         : 'bg-red-100 text-red-700 line-through cursor-help'
     }
-    if (esPasado(fecha)) return 'text-gray-300 cursor-not-allowed'
+    if (esPasado(fecha)) return permitirPasados ? 'text-gray-400 hover:bg-gray-200' : 'text-gray-300 cursor-not-allowed'
     if (feriados.has(claveFecha(fecha))) return 'bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold'
     return 'hover:bg-gray-200 text-gray-700'
   }
@@ -117,7 +127,7 @@ export default function Calendario({
             <div key={dia}>
               <button
                 onClick={() => (bloqueado ? onOcupado?.(fecha) : onSelect(fecha))}
-                disabled={pasado || (bloqueado && !onOcupado)}
+                disabled={(pasado && !permitirPasados) || (bloqueado && !onOcupado)}
                 aria-disabled={bloqueado || undefined}
                 aria-pressed={seleccionados.has(clave) || undefined}
                 title={descripcionDia(clave, ocupado)}

@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Dos Soles</title><rect width="64" height="64" rx="14" fill="#f0fdf4"/><rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#15803d" stroke-width="2"/><line x1="15.0" y1="36.0" x2="9.0" y2="36.0" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><line x1="17.3" y1="27.5" x2="12.1" y2="24.5" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><line x1="23.5" y1="21.3" x2="20.5" y2="16.1" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><line x1="32.0" y1="19.0" x2="32.0" y2="13.0" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><line x1="40.5" y1="21.3" x2="43.5" y2="16.1" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><line x1="46.7" y1="27.5" x2="51.9" y2="24.5" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><line x1="49.0" y1="36.0" x2="55.0" y2="36.0" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M18 36a14 14 0 0 1 28 0z" fill="#f59e0b"/><path d="M8 43q6-5 12 0t12 0t12 0t12 0" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/><path d="M8 52q6-5 12 0t12 0t12 0t12 0" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 -4 204 204"><title>Dos Soles</title>
+  <circle cx="174" cy="86" r="36" fill="#F2C08D"/>
+  <circle cx="118" cy="76" r="46" fill="#E8892B"/>
+  <rect x="20" y="104" width="200" height="62" rx="31" fill="#3FA7C9"/>
+  <path d="M44 126 q12 -8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" fill="none" stroke="#FFF6E5" stroke-width="6" stroke-linecap="round"/>
+  <path d="M68 146 q12 -8 24 0 t24 0 t24 0 t24 0 t24 0" fill="none" stroke="#FFF6E5" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <path d="M40 116 V84 a8 8 0 0 0 -16 0 v5 M62 116 V84 a8 8 0 0 0 -16 0 v5 M40 98 H62" fill="none" stroke="#2E2A24" stroke-width="5" stroke-linecap="round"/>
+</svg>
